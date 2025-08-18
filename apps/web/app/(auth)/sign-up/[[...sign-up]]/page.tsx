@@ -1,11 +1,7 @@
 import React from 'react'
-import { SignUp } from '@clerk/nextjs'
+import { SignUpView } from '@/modules/auth/ui/views/sign-up-views'
 const page = () => {
-  return (
-    <div>
-      <SignUp />
-    </div>
-  )
+  return <SignUpView />
 }
 
 export default page

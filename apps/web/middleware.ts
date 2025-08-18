@@ -1,14 +1,32 @@
 import { auth, clerkMiddleware,createRouteMatcher } from '@clerk/nextjs/server';
-
+import { NextResponse } from 'next/server';
 
 const isPublicRoute = createRouteMatcher(['/sign-in(.*)', '/sign-up(.*)']);
-
+const isOrgFreeRoute = createRouteMatcher([
+  '/org-selection(.*)', 
+  '/sign-in(.*)', 
+  '/sign-up(.*)',
+]);
 
 export default clerkMiddleware(async(auth, req) => {
+
+  const {userId,orgId} = await auth();
+
  if(!isPublicRoute(req)){
   await auth.protect();
  }
+
+ if(userId && !orgId && !isOrgFreeRoute(req)) {
+  const searchParams = new URLSearchParams({redirectUrl: req.url});
+   // If the user is authenticated but not part of an organization, redirect them to the org selection page 
+  const orgSelection = new URL(`/org-selection?${searchParams.toString()}`, req.url);
+
+   return NextResponse.redirect(orgSelection);
+ }
+
 });
+
+
 
 export const config = {
   matcher: [
