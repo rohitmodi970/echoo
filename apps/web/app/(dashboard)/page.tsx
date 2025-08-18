@@ -14,15 +14,12 @@ export default function Page() {
       <p>apps/web</p>
       <UserButton />
       <OrganizationSwitcher hidePersonal={true} />
-      {/*  it means that the user will only see their organization and not personal accounts and Organization Switcher will do
-      to switch between organizations.
+      {/*  it means that the user will only see their organization and not personal accounts and Organization Switcher will do to switch between organizations.
       */}
       <Button onClick={() => addUser()}>
         Add User
       </Button>
-      <div className="flex flex-col items-start w-full max-w-md p-4 space-y-2">
-        {JSON.stringify(users, null, 2)}
-      </div>
+     
     </div>
     </>
     
