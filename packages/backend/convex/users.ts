@@ -1,3 +1,4 @@
+import { error } from "console";
 import { query,mutation } from "./_generated/server.js";
 
 export const getMany = query({
@@ -23,7 +24,8 @@ export const add = mutation({
          if(!orgId) {
             throw new Error("Organization not found || missing organization");
          }
-         
+         throw new Error("tracking test");
+
         const userId = await ctx.db.insert("users",{
             name:"New User",
         });
