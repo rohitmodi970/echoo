@@ -1,0 +1,10 @@
+{
+  "extends": "../../typescript-config/base.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,             // ✅ prevents TS from generating .js/.d.ts here
+    "isolatedModules": true
+  },
+  "include": ["*.ts"],
+  "exclude": ["node_modules", "out", ".output"]
+}
