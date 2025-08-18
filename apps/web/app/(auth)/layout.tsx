@@ -1,10 +1,11 @@
 import React from 'react'
-
+import { AuthLayout } from '@/modules/auth/ui/layouts/auth-layouts'
 const layout = ({children}:{children: React.ReactNode}) => {
   return (
-    <div className="flex min-h-screen h-full flex-col items-center justify-center">
-      {children}
-    </div>
+    
+      <AuthLayout>
+        {children}
+      </AuthLayout>
   )
 }
 

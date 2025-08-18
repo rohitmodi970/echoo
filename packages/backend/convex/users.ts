@@ -7,13 +7,23 @@ export const getMany = query({
         return users;
     }
 })
+//it will add a new user to the database
 export const add = mutation({
     args:{},
     handler:async (ctx) => {
         const identity = await ctx.auth.getUserIdentity();
+
+
        if(identity === null){
         throw new Error("Unauthorized");
        }
+
+       const orgId  = identity.orgId as string;
+
+         if(!orgId) {
+            throw new Error("Organization not found || missing organization");
+         }
+         
         const userId = await ctx.db.insert("users",{
             name:"New User",
         });
